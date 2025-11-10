@@ -1,0 +1,41 @@
+class Employee:
+    def __init__(self, name, position, salary):
+        self.name = name
+        self.position = position
+        self.salary = salary
+class Department:
+    def __init__(self, name):
+        self.name = name
+        self.employees = []
+    def add_employee(self, employee):
+        self.employees.append(employee)
+        print(f"Співробітника {employee.name} додано у відділ '{self.name}'.")
+    def remove_employee(self, employee_name):
+        for emp in self.employees:
+            if emp.name == employee_name:
+                self.employees.remove(emp)
+                print(f"Співробітника {employee_name} видалено з відділу '{self.name}'.")
+                return
+        print(f"Співробітника {employee_name} не знайдено у відділі '{self.name}'.")
+    def total_salary(self):
+        total = sum(emp.salary for emp in self.employees)
+        return total
+    def show_employees(self):
+        if not self.employees:
+            print(f"У відділі '{self.name}' немає співробітників.")
+        else:
+            print(f"\nСпівробітники відділу '{self.name}':")
+            for emp in self.employees:
+                print(f"- {emp.name}, посада: {emp.position}, зарплата: {emp.salary} грн")
+            print(f"Загальна зарплата відділу: {self.total_salary()} грн\n")
+e1 = Employee("Богдан", "Менеджер", 35000)
+e2 = Employee("Віталій", "Розробник", 70000)
+e3 = Employee("Анастасія", "Дизайнер", 65000)
+it_department = Department("IT-відділ")
+it_department.add_employee(e1)
+it_department.add_employee(e2)
+it_department.add_employee(e3)
+it_department.show_employees()
+it_department.remove_employee("Богдан")
+print("\nПісля видалення:")
+it_department.show_employees()
